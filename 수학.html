@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dongpae-UnjeongMath</title>
+<link rel="stylesheet" href="수학.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📘 Dongpae-UnjeongMath</div>
+
+    <nav>
+        <button id="newBtn">새 프로젝트</button>
+        <button id="saveBtn">저장</button>
+        <button id="loadBtn">불러오기</button>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- 왼쪽 메뉴 -->
+    <aside>
+
+        <h2>도구</h2>
+
+        <button id="moveTool">🖐 이동</button>
+        <button id="pointTool">📍 점</button>
+        <button id="segmentTool">📏 선분</button>
+        <button id="lineTool">📐 직선</button>
+        <button id="circleTool">⭕ 원</button>
+
+        <hr>
+
+        <h2>중2 수학</h2>
+
+        <button onclick="showPage('graph')">📈 함수 그래프</button>
+
+        <button onclick="showPage('system')">
+        ➕ 연립일차방정식
+        </button>
+
+        <button onclick="showPage('ineq')">
+        ➖ 일차부등식
+        </button>
+
+        <button onclick="showPage('case')">
+        🔢 경우의 수
+        </button>
+
+        <button onclick="showPage('pythagoras')">
+        📐 피타고라스 정리
+        </button>
+
+    </aside>
+
+    <!-- 그래프 -->
+
+    <main>
+
+        <canvas
+        id="graph"
+        width="900"
+        height="650"></canvas>
+
+    </main>
+
+    <!-- 오른쪽 패널 -->
+
+    <section>
+
+        <h2 id="title">
+        Dongpae-UnjeongMath
+        </h2>
+
+        <div id="content">
+
+            <!-- 함수 -->
+
+            <div id="graphPage">
+
+                <h3>함수 입력</h3>
+
+                <input
+                id="equation"
+                placeholder="예) y=2x+1">
+
+                <button id="drawBtn">
+                그래프 그리기
+                </button>
+
+            </div>
+
+            <!-- 연립 -->
+
+            <div id="systemPage" style="display:none;">
+
+                <h3>연립일차방정식</h3>
+
+                <input
+                id="eq1"
+                placeholder="2x+y=5">
+
+                <br><br>
+
+                <input
+                id="eq2"
+                placeholder="x-y=1">
+
+                <br><br>
+
+                <button onclick="solveSystem()">
+                계산
+                </button>
+
+                <div id="systemAnswer"></div>
+
+            </div>
+
+            <!-- 부등식 -->
+
+            <div id="ineqPage" style="display:none;">
+
+                <h3>일차부등식</h3>
+
+                <input
+                id="ineqInput"
+                placeholder="2x+3>7">
+
+                <br><br>
+
+                <button onclick="solveIneq()">
+                계산
+                </button>
+
+                <div id="ineqAnswer"></div>
+
+            </div>
+
+            <!-- 경우의 수 -->
+
+            <div id="casePage" style="display:none;">
+
+                <h3>경우의 수</h3>
+
+                상의 개수
+
+                <input id="shirt">
+
+                <br><br>
+
+                바지 개수
+
+                <input id="pants">
+
+                <br><br>
+
+                <button onclick="calcCase()">
+                계산
+                </button>
+
+                <div id="caseAnswer"></div>
+
+            </div>
+
+            <!-- 피타고라스 -->
+
+            <div id="pythagorasPage" style="display:none;">
+
+                <h3>피타고라스 정리</h3>
+
+                밑변
+
+                <input id="a">
+
+                <br><br>
+
+                높이
+
+                <input id="b">
+
+                <br><br>
+
+                빗변
+
+                <input id="c">
+
+                <br><br>
+
+                (한 칸만 비워두세요.)
+
+                <br><br>
+
+                <button onclick="calcPythagoras()">
+
+                계산
+
+                </button>
+
+                <div id="pythagorasAnswer"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+
+<div class="calculator">
+
+<button>x</button>
+<button>y</button>
+<button>π</button>
+<button>√</button>
+<button>x²</button>
+
+<button>7</button>
+<button>8</button>
+<button>9</button>
+<button>÷</button>
+<button>×</button>
+
+<button>4</button>
+<button>5</button>
+<button>6</button>
+<button>+</button>
+<button>-</button>
+
+<button>1</button>
+<button>2</button>
+<button>3</button>
+<button>(</button>
+<button>)</button>
+
+<button>0</button>
+<button>.</button>
+<button>=</button>
+<button>⌫</button>
+<button>AC</button>
+
+</div>
+
+</footer>
+
+<script src="수학.js"></script>
+
+</body>
+</html>

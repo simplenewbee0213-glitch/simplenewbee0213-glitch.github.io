@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>속담 마스터 시뮬레이터</title>
+<link rel="stylesheet" href="국어.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ================= 시작 화면 ================= -->
+  <section id="screen-start" class="screen active-screen">
+    <div class="start-box">
+      <h1 class="title">🎓 속담 마스터 시뮬레이터</h1>
+      <p class="subtitle">20문제 · 문제당 15초 · 당신의 등급은?</p>
+
+      <div class="high-score-box">
+        <span class="label">최고 점수</span>
+        <span id="highScoreDisplay" class="value">0</span>
+      </div>
+
+      <button id="startBtn" class="btn btn-primary">시작하기</button>
+
+      <div class="grade-guide">
+        <span class="grade-chip grade-S">S</span>
+        <span class="grade-chip grade-A">A</span>
+        <span class="grade-chip grade-B">B</span>
+        <span class="grade-chip grade-C">C</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 퀴즈 화면 ================= -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+      <div class="quiz-meta">
+        <span id="questionNumber" class="question-number">1 / 20</span>
+        <span id="scoreDisplay" class="score-display">점수: 0</span>
+      </div>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-track">
+        <div id="timerBar" class="timer-fill"></div>
+      </div>
+      <span id="timerText" class="timer-text">15</span>
+    </div>
+
+    <div class="question-box">
+      <p id="questionText" class="question-text">문제를 불러오는 중...</p>
+    </div>
+
+    <div id="optionsGrid" class="options-grid">
+      <!-- 카드 4개가 script.js에서 동적으로 생성됨 -->
+    </div>
+  </section>
+
+  <!-- ================= 결과 화면 ================= -->
+  <section id="screen-result" class="screen">
+    <div class="result-box">
+      <div id="resultGrade" class="result-grade">S</div>
+      <h2 class="result-title">결과 발표</h2>
+
+      <div class="result-stats">
+        <div class="stat-row">
+          <span class="label">최종 점수</span>
+          <span id="resultScore" class="value">0 / 20</span>
+        </div>
+        <div class="stat-row">
+          <span class="label">최고 점수</span>
+          <span id="resultHighScore" class="value">0</span>
+        </div>
+      </div>
+
+      <p id="resultMessage" class="result-message">메시지</p>
+
+      <div class="result-buttons">
+        <button id="retryBtn" class="btn btn-primary">다시하기</button>
+        <button id="homeBtn" class="btn btn-secondary">메인으로</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="국어.js"></script>
+</body>
+</html>

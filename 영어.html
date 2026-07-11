@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Learning Path Advisor</title>
+    <style>
+        /* ==========================================
+           1. DESIGN SYSTEM & RESET (포트폴리오 테마)
+           ========================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1E3A8A;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #64748B;
+            font-size: 16px;
+        }
+
+        /* ==========================================
+           2. COMPONENT UI (카드 디자인 및 설정 폼)
+           ========================================== */
+        .card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .styled-select {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 15px;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.25s ease;
+            background-color: #FFFFFF;
+        }
+
+        .styled-select:focus {
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .segmented-control {
+            display: flex;
+            background-color: #F1F5F9;
+            padding: 6px;
+            border-radius: 14px;
+        }
+
+        .segmented-control input[type="radio"] {
+            display: none;
+        }
+
+        .segmented-control label {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #64748B;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .segmented-control input[type="radio"]:checked + label {
+            background-color: #FFFFFF;
+            color: #1E3A8A;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* ==========================================
+           3. DYNAMIC CONTENT & PPT ANIMATION
+           ========================================== */
+        .result-section {
+            display: none;
+        }
+
+        @keyframes pptFadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: pptFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1E3A8A;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #F1F5F9;
+        }
+
+        /* 본문 및 해석 스타일 */
+        .text-container {
+            background-color: #F8FAFC;
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 4px solid #3B82F6;
+            margin-bottom: 20px;
+        }
+
+        .eng-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1E293B;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .kor-text {
+            font-size: 15px;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        /* 추가 기능 레이아웃 (단어, 문법) */
+        .addon-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .addon-box {
+            background: #F8FAFC;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .addon-box h4 {
+            font-size: 15px;
+            color: #0F172A;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .word-list {
+            list-style: none;
+            font-size: 14px;
+        }
+
+        .word-list li {
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        /* 퀴즈 공통 스타일 */
+        .quiz-container {
+            margin-bottom: 24px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .quiz-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #334155;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option-btn {
+            padding: 12px;
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            border-color: #3B82F6;
+            background: #EFF6FF;
+        }
+
+        .answer-box {
+            margin-top: 30px;
+            padding: 20px;
+            background: #F0FFF4;
+            border: 1px solid #C6F6D5;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .btn-answer {
+            background: #10B981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>English Learning Path Advisor</h1>
+        <p>나의 조합에 꼭 맞춘 모의 온라인 학습 솔루션</p>
+    </header>
+
+    <div class="card">
+        <div class="form-group">
+            <span class="form-label">Grade Level</span>
+            <select id="gradeLevel" class="styled-select">
+                <option value="elementary">Elementary (초등)</option>
+                <option value="middle" selected>Middle School (중등)</option>
+                <option value="high">High School (고등)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <span class="form-label">Current Score</span>
+            <div class="segmented-control">
+                <input type="radio" id="scoreGood" name="currentScore" value="good">
+                <label for="scoreGood">Good (잘함)</label>
+                <input type="radio" id="scoreNormal" name="currentScore" value="normal" checked>
+                <label for="scoreNormal">Normal (보통)</label>
+                <input type="radio" id="scoreBad" name="currentScore" value="bad">
+                <label for="scoreBad">Bad (못함)</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <span class="form-label">Focus Area</span>
+            <select id="focusArea" class="styled-select">
+                <option value="reading" selected>Reading (독해)</option>
+                <option value="grammar">Grammar (문법)</option>
+                <option value="vocabulary">Vocabulary (어휘)</option>
+            </select>
+        </div>
+
+        <button class="btn-submit" onclick="renderLearningContent()">추천 콘텐츠 보기</button>
+    </div>
+
+    <div id="resultSection" class="card result-section">
+        <h2 class="section-title" id="contentTitle">로딩 중...</h2>
+        
+        <div class="text-container">
+            <div class="eng-text" id="engText"></div>
+            <div class="kor-text" id="korText"></div>
+        </div>
+
+        <div class="addon-grid">
+            <div class="addon-box">
+                <h4>📝 핵심 단어 정리</h4>
+                <ul class="word-list" id="wordList"></ul>
+            </div>
+            <div class="addon-box">
+                <h4>💡 주요 문법 포인트</h4>
+                <div id="grammarExplain" style="font-size: 14px; color: #475569;"></div>
+            </div>
+        </div>
+
+        <h3 style="font-size: 16px; margin-bottom: 15px; color:#1E3A8A;">✏️ 실전 테스트</h3>
+        
+        <div class="quiz-container">
+            <div class="quiz-title"><strong>Q1. [객관식]</strong> <span id="qTextMultiple"></span></div>
+            <div class="options-grid" id="qOptionsMultiple"></div>
+        </div>
+
+        <div class="quiz-container">
+            <div class="quiz-title"><strong>Q2. [OX 문제]</strong> <span id="qTextOX"></span></div>
+            <div class="options-grid">
+                <button class="option-btn" onclick="alert('정답을 기록했습니다. 하단에서 확인하세요!')">O</button>
+                <button class="option-btn" onclick="alert('정답을 기록했습니다. 하단에서 확인하세요!')">X</button>
+            </div>
+        </div>
+
+        <button class="btn-answer" onclick="document.getElementById('answerBox').style.display='block'">정답 및 해설 보기</button>
+        <div class="answer-box" id="answerBox">
+            <h4 style="color: #065F46; margin-bottom: 8px;">🎯 정답 안내</h4>
+            <div id="answerContent" style="font-size: 14px; color: #065F46;"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 대형 확장형 데이터베이스 구조
+    const contentDatabase = {
+        "elementary_reading": {
+            title: "My New Puppy",
+            eng: "I have a new puppy. His name is Max. Max likes to play with a small blue ball in the garden.",
+            kor: "나에게는 새 강아지가 있습니다. 그의 이름은 맥스입니다. 맥스는 정원에서 작은 파란색 공을 가지고 노는 것을 좋아합니다.",
+            words: ["puppy: 강아지", "garden: 정원", "ball: 공"],
+            grammar: "주어 + 동사 + 목적어 구조의 기초 문형 학습 및 삼인칭 단수 주어(Max)에 따른 동사(likes) 변화 캐치.",
+            qMultiple: "What is the puppy's name?",
+            options: ["Max", "Charlie", "Buddy", "Rocky"],
+            qOX: "Max likes to play inside the house.",
+            answer: "Q1: Max / Q2: X (정원에서 노는 것을 좋아합니다.)"
+        },
+        "middle_reading": {
+            title: "The Magic Stone",
+            eng: "An old man found a shining magic stone near the river. The stone had the power to make people smile whenever they looked at it.",
+            kor: "한 노인이 강 근처에서 빛나는 마법의 돌을 발견했습니다. 그 돌은 사람들이 그것을 바라볼 때마다 미소 짓게 만드는 힘을 가지고 있었습니다.",
+            words: ["shining: 빛나는", "power: 힘", "whenever: ~할 때마다"],
+            grammar: "관계대명사(that/which)를 생략한 구조 및 'make + 목적어 + 동사원형(사역동사 구조)'의 핵심 내신 문법 파악.",
+            qMultiple: "Where did the old man find the stone?",
+            options: ["Near the river", "On the mountain", "In his house", "At the school"],
+            qOX: "The stone makes people angry.",
+            answer: "Q1: Near the river / Q2: X (미소 짓게 만듭니다.)"
+        },
+        "high_reading": {
+            title: "The Power of Small Habits",
+            eng: "Atomic habits can lead to remarkable changes over time. Consistency in practicing tiny improvements yields exponential results in the long run.",
+            kor: "아주 작은 습관들은 시간이 지남에 따라 놀라운 변화를 이끌어낼 수 있습니다. 미미한 개선을 꾸준히 실천하는 것은 결국 기하급수적인 결과를 낳습니다.",
+            words: ["remarkable: 놀라운", "consistency: 일관성", "exponential: 기하급수적인"],
+            grammar: "동명사 주어(Consistency~)구문의 단수 취급 법칙 및 단어 'yields'의 문맥적 의미 파악 분별력 키우기.",
+            qMultiple: "What leads to remarkable changes?",
+            options: ["Atomic habits", "Sudden luck", "Big money", "Perfect planning"],
+            qOX: "Small changes do not affect your life at all.",
+            answer: "Q1: Atomic habits / Q2: X (놀라운 변화를 이끈다고 명시됨.)"
+        }
+    };
+
+    function renderLearningContent() {
+        const grade = document.getElementById("gradeLevel").value;
+        const score = document.querySelector('input[name="currentScore"]:checked').value;
+        const focus = document.getElementById("focusArea").value;
+        
+        const resultSection = document.getElementById("resultSection");
+        document.getElementById('answerBox').style.display = 'none'; // 정답 박스 초기화
+
+        // 핵심 Key 값 조합 생성
+        const key = `${grade}_${focus}`;
+        
+        // 데이터가 없는 조합일 경우 유연하게 대응하는 템플릿 처리 (에러 방지)
+        const data = contentDatabase[key] || {
+            title: `[${grade.toUpperCase()}] Custom ${focus.toUpperCase()} Course`,
+            eng: `This is a tailor-made curriculum text optimized for ${grade} school students focusing on ${focus}.`,
+            kor: `이 영역은 ${grade} 학생들의 ${focus} 집중 강화를 위해 동적으로 맞춤 매칭된 코스입니다.`,
+            words: ["custom: 맞춤형", "optimize: 최적화하다"],
+            grammar: `${grade} 수준의 ${focus} 필수 개념 정복을 위한 맞춤 클리닉 제공.`,
+            qMultiple: "Which area is this content focusing on?",
+            options: [focus, "Other area", "No focus", "General"],
+            qOX: "This content is customized for you.",
+            answer: `Q1: ${focus} / Q2: O`
+        };
+
+        // UI에 매칭 데이터 집어넣기
+        document.getElementById("contentTitle").innerText = `${data.title} (실력 레벨: ${score.toUpperCase()})`;
+        document.getElementById("engText").innerText = data.eng;
+        document.getElementById("korText").innerText = data.kor;
+        document.getElementById("grammarExplain").innerText = data.grammar;
+        document.getElementById("answerContent").innerText = data.answer;
+        document.getElementById("qTextMultiple").innerText = data.qMultiple;
+        document.getElementById("qTextOX").innerText = data.qOX;
+
+        // 단어 리스트 빌드
+        const wordList = document.getElementById("wordList");
+        wordList.innerHTML = "";
+        data.words.forEach(w => {
+            wordList.innerHTML += `<li>• ${w}</li>`;
+        });
+
+        // 객관식 버튼 빌드
+        const optionsGrid = document.getElementById("qOptionsMultiple");
+        optionsGrid.innerHTML = "";
+        data.options.forEach(opt => {
+            optionsGrid.innerHTML += `<button class="option-btn" onclick="alert('${opt}를 선택하셨습니다.')">${opt}</button>`;
+        });
+
+        // PPT 스타일 애니메이션 효과 트리거
+        resultSection.style.display = "block";
+        resultSection.classList.remove("animate-fade-in");
+        void resultSection.offsetWidth; // 리플로우 강제 작동
+        resultSection.classList.add("animate-fade-in");
+    }
+</script>
+
+</body>
+</html>
